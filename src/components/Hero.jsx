@@ -1,77 +1,82 @@
 import { profile } from '../data.js';
 
-function ExternalLink({ href, children }) {
-  return (
-    <a className="hero-contact-link" href={href} target="_blank" rel="noopener noreferrer">
-      {children}
-    </a>
-  );
-}
-
-export default function Hero() {
-  const { links, emails } = profile;
-
+export default function Hero({ onCopy }) {
   return (
     <section id="about" className="hero">
-      <div className="hero-inner container">
-        <div className="hero-content">
-          <h1 className="hero-name">{profile.name}</h1>
-          <p className="hero-title">{profile.title}</p>
+      <div className="container">
+        <div className="hero-grid">
+          <div>
+            <div className="availability-pill">
+              <span className="status-dot" aria-hidden="true" />
+              <span>{profile.availability}</span>
+            </div>
 
-          <div className="hero-bio-paragraphs">
-            {profile.bio.map((text) => (
-              <p key={text} className="body-text hero-bio-paragraph">
-                {text}
-              </p>
-            ))}
-          </div>
+            <h1>{profile.name}</h1>
+            <p className="hero-role">{profile.role}</p>
+            <p className="hero-summary">{profile.summary}</p>
 
-          <div className="hero-contact-info">
-            <p className="hero-contact-line">
-              <strong className="hero-contact-label">Email:</strong>{' '}
-              {emails.map((email, i) => (
-                <span key={email}>
-                  {i > 0 && ' / '}
-                  <a className="hero-contact-link" href={`mailto:${email}`}>
-                    {email}
-                  </a>
-                </span>
+            <div className="hero-cta-row">
+              <a className="btn-primary" href={`mailto:${profile.email}`}>
+                {profile.email}
+              </a>
+              <button
+                className="btn-secondary"
+                type="button"
+                onClick={() => onCopy(profile.email, `Copied email: ${profile.email}`)}
+              >
+                Copy email
+              </button>
+
+              <div className="hero-links-inline">
+                <a href={profile.links.github} target="_blank" rel="noopener noreferrer">
+                  GitHub
+                </a>
+                <a href={profile.links.orcid} target="_blank" rel="noopener noreferrer">
+                  ORCID
+                </a>
+                <a href={profile.phoneHref}>{profile.phone}</a>
+              </div>
+            </div>
+
+            <dl className="evidence-strip">
+              {profile.evidenceStrip.map((item) => (
+                <div key={item.label} className="evidence-item">
+                  <dt>{item.label}</dt>
+                  <dd>
+                    {item.value}
+                    <span className="evidence-sub">{item.sub}</span>
+                  </dd>
+                </div>
               ))}
-            </p>
-            <p className="hero-contact-line">
-              <strong className="hero-contact-label">Profiles:</strong>{' '}
-              {profile.cvUrl && (
-                <>
-                  <ExternalLink href={profile.cvUrl}>CV</ExternalLink>
-                  {' · '}
-                </>
-              )}
-              {links.orcid && <ExternalLink href={links.orcid}>ORCID</ExternalLink>}
-              {links.linkedin && (
-                <>
-                  {' · '}
-                  <ExternalLink href={links.linkedin}>LinkedIn</ExternalLink>
-                </>
-              )}
-              {links.github && (
-                <>
-                  {' · '}
-                  <ExternalLink href={links.github}>GitHub</ExternalLink>
-                </>
-              )}
-            </p>
+            </dl>
           </div>
-        </div>
 
-        <figure className="hero-photo">
-          <img
-            src={profile.avatar}
-            alt={`Portrait of ${profile.name}`}
-            width="640"
-            height="800"
-            fetchPriority="high"
-          />
-        </figure>
+          <aside className="hero-aside" aria-label="Portrait and matched CV">
+            <div className="portrait-card">
+              <div className="portrait-frame">
+                <img
+                  src={profile.avatar}
+                  alt={`Portrait of ${profile.name} wearing a white collared shirt`}
+                  width="769"
+                  height="1024"
+                  fetchPriority="high"
+                />
+              </div>
+              <div className="portrait-caption">
+                <span>{profile.location}</span>
+                <span>{profile.handle}</span>
+              </div>
+            </div>
+
+            <div className="recommended-cv-card">
+              <strong>{profile.cvPack.title}</strong>
+              <span>{profile.cvPack.desc}</span>
+              <a className="aside-link" href={profile.cvUrl} target="_blank" rel="noopener noreferrer">
+                {profile.cvPack.ctaLabel}
+              </a>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
   );

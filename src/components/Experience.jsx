@@ -1,30 +1,35 @@
 import { experience } from '../data.js';
+import RichText from '../utils/RichText.jsx';
 
 export default function Experience() {
-  if (!experience.length) return null;
-
   return (
-    <section id="experience" className="section experience-section">
+    <section id="experience" className="section tinted">
       <div className="container">
-        <h2 className="section-title">Experience &amp; Education</h2>
-        <ol className="timeline">
+        <div className="section-head">
+          <div>
+            <h2>Experience &amp; Education</h2>
+            <p className="section-subtitle">
+              Teaching support alongside undergraduate computer science coursework and research.
+            </p>
+          </div>
+        </div>
+
+        <div className="timeline-grid">
           {experience.map((item) => (
-            <li key={`${item.period}-${item.role}`} className="timeline-item">
-              <p className="timeline-period">{item.period}</p>
-              <div className="timeline-body">
-                <h3 className="timeline-role">{item.role}</h3>
-                <p className="timeline-org">{item.org}</p>
-                {item.points.length > 0 && (
-                  <ul className="bullet-list">
-                    {item.points.map((point) => (
-                      <li key={point}>{point}</li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </li>
+            <article key={item.role} className="timeline-card">
+              <div className="timeline-period">{item.period}</div>
+              <h3>{item.role}</h3>
+              <p className="timeline-org">{item.org}</p>
+              <ul className="bullet-list">
+                {item.points.map((pt) => (
+                  <li key={pt}>
+                    <RichText text={pt} />
+                  </li>
+                ))}
+              </ul>
+            </article>
           ))}
-        </ol>
+        </div>
       </div>
     </section>
   );

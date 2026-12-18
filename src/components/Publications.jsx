@@ -1,51 +1,70 @@
 import { publications } from '../data.js';
 
 function Authors({ authors, me }) {
-  return authors.map((author, i) => {
-    const isLast = i === authors.length - 1;
-    let separator = ', ';
-    if (isLast) separator = '';
-    else if (i === authors.length - 2) separator = authors.length === 2 ? ' & ' : ', & ';
-    return (
-      <span key={author}>
-        {author === me ? <strong className="author-me">{author}</strong> : author}
-        {separator}
-      </span>
-    );
-  });
+  return authors.map((author, i) => (
+    <span key={author}>
+      {i > 0 && ', '}
+      {author === me ? <strong>{author}</strong> : author}
+    </span>
+  ));
 }
 
-export default function Publications() {
-  if (!publications.length) return null;
-
+export default function Publications({ onInspect, onCopy }) {
   return (
-    <section id="publications" className="section publications-section">
+    <section id="publications" className="section tinted">
       <div className="container">
-        <h2 className="section-title">Publications</h2>
-        <div className="project-list">
-          {publications.map((pub) => (
-            <article key={pub.title} className="project-card">
-              <header className="project-head">
-                <h3 className="project-title">
-                  {pub.title}
-                  {pub.status && <span className="badge">{pub.status}</span>}
-                </h3>
-                {pub.links && pub.links.length > 0 && (
-                  <div className="project-links">
-                    {pub.links.map((link) => (
-                      <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">
-                        {link.label}
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </header>
+        <div className="section-head">
+          <div>
+            <h2 id="research">Research &amp; Submitted Manuscripts</h2>
+            <p className="section-subtitle">
+              Co-authored submissions evaluating interpretable medical AI and temporal Vietnamese legal retrieval. Click Inspect for pipeline details or copy BibTeX.
+            </p>
+          </div>
+        </div>
 
-              {pub.venue && <p className="project-context">{pub.venue}</p>}
-              {pub.summary && <p className="body-text project-summary">{pub.summary}</p>}
-              <p className="pub-authors">
-                <Authors authors={pub.authors} me={pub.me} />
-              </p>
+        <div className="manuscript-list">
+          {publications.map((pub) => (
+            <article key={pub.id} className="manuscript-row">
+              <div>
+                <div className="manuscript-meta">
+                  <span className="badge-status">{pub.status}</span>
+                  <span className="venue-text">{pub.venue}</span>
+                </div>
+                <h3 className="manuscript-title">{pub.title}</h3>
+                <p className="manuscript-summary">{pub.summary}</p>
+                <p className="manuscript-authors">
+                  <Authors authors={pub.authors} me={pub.me} />
+                </p>
+              </div>
+
+              <div className="manuscript-aside">
+                {pub.metrics.map((m) => (
+                  <div key={m.label} className="metric-pair">
+                    <span className="metric-value">{m.value}</span>
+                    <span className="metric-label">{m.label}</span>
+                  </div>
+                ))}
+
+                <div className="aside-actions">
+                  <a className="aside-link" href={pub.link.url} target="_blank" rel="noopener noreferrer">
+                    {pub.link.label}
+                  </a>
+                  <button
+                    className="inspect-btn"
+                    type="button"
+                    onClick={(e) => onInspect(pub.id, e.currentTarget)}
+                  >
+                    Inspect flow
+                  </button>
+                  <button
+                    className="inspect-btn"
+                    type="button"
+                    onClick={() => onCopy(pub.bibtex, `Copied BibTeX for ${pub.id.toUpperCase()}`)}
+                  >
+                    Copy BibTeX
+                  </button>
+                </div>
+              </div>
             </article>
           ))}
         </div>

@@ -1,26 +1,44 @@
 import { skills } from '../data.js';
 
-export default function Skills() {
-  if (!skills.length) return null;
-
+export default function Skills({ activeSkill, onToggleSkill }) {
   return (
-    <section id="skills" className="section skills-section">
+    <section id="skills" className="section">
       <div className="container">
-        <h2 className="section-title">Skills</h2>
-        <dl className="skill-grid">
+        <div className="section-head">
+          <div>
+            <h2>Technical Toolkit</h2>
+            <p className="section-subtitle">
+              Click any highlighted technology below to filter the Projects section directly to work that uses it.
+            </p>
+          </div>
+        </div>
+
+        <div className="skills-matrix">
           {skills.map((group) => (
-            <div key={group.group} className="skill-group">
-              <dt className="skill-group-title">{group.group}</dt>
-              <dd className="skill-items">
-                {group.items.map((item) => (
-                  <span key={item} className="chip">
-                    {item}
-                  </span>
-                ))}
-              </dd>
+            <div key={group.group} className="skill-row">
+              <div className="skill-label">{group.group}</div>
+              <div className="skill-values">
+                {group.items.map((item) =>
+                  item.skillToken ? (
+                    <button
+                      key={item.label}
+                      className="skill-filter-chip"
+                      type="button"
+                      aria-pressed={activeSkill === item.skillToken}
+                      onClick={() => onToggleSkill(item.skillToken)}
+                    >
+                      {item.label}
+                    </button>
+                  ) : (
+                    <span key={item.label} className="tech-chip skill-static-chip">
+                      {item.label}
+                    </span>
+                  ),
+                )}
+              </div>
             </div>
           ))}
-        </dl>
+        </div>
       </div>
     </section>
   );
